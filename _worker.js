@@ -10,25 +10,12 @@ const DOMAIN_TO_BRAND = {
 };
 
 function brandFromRequest(url) {
-  const host = url.hostname;
-
-  // 1) Custom domain mapping
-  if (DOMAIN_TO_BRAND[host]) return DOMAIN_TO_BRAND[host];
-
-  // 2) Subdomain of primary host: acme.app.yourdomain.com -> "acme"
-  if (host.endsWith("." + PRIMARY_HOST)) {
-    const sub = host.replace("." + PRIMARY_HOST, "");
-    if (sub && sub !== "www") return sub.toLowerCase();
-  }
-
-  // 3) Fallback to query param on primary domain
-  if (host === PRIMARY_HOST) {
-    const qs = url.searchParams.get("brand");
-    if (qs) return qs.toLowerCase();
-  }
-
+  const qs = url.searchParams.get("brand");
+  if (qs) return qs.toLowerCase();
+  // ...your domain/subdomain mapping here...
   return "default";
 }
+
 
 export default {
   async fetch(request, env, ctx) {
