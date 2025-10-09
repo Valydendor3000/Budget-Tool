@@ -1,8 +1,8 @@
 {
   "name": "Budget Tool",
-  "short_name": "BudgetTool",
+  "short_name": "Budget",
   "display": "standalone",
-  "start_url": "/",
+  "start_url": "/?brand=default",
   "background_color": "#ffffff",
   "theme_color": "#0f172a",
   "icons": [
