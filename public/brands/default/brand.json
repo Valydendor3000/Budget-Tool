@@ -1,6 +1,6 @@
 {
-  "appName": "Acme Budget",
-  "primary": "#0b3d2e",
-  "secondary": "#00c389",
-  "logoUrl": "/brands/acme/icons/acme-logo.svg"
+  "appName": "Budget Tool",
+  "primary": "#0f172a",
+  "secondary": "#2563eb",
+  "logoUrl": ""
 }
