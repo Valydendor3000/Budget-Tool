@@ -12,11 +12,21 @@ const DOMAIN_TO_BRAND = {
 function brandFromRequest(url) {
   const host = url.hostname;
 
-  // Always honor ?brand on any host
-  const qs = url.searchParams.get("brand");
-  if (qs) return qs.toLowerCase();
+  // 1) Custom domain mapping
+  if (DOMAIN_TO_BRAND[host]) return DOMAIN_TO_BRAND[host];
 
-  // …then your domain mapping / subdomain logic…
+  // 2) Subdomain of primary host: acme.app.yourdomain.com -> "acme"
+  if (host.endsWith("." + PRIMARY_HOST)) {
+    const sub = host.replace("." + PRIMARY_HOST, "");
+    if (sub && sub !== "www") return sub.toLowerCase();
+  }
+
+  // 3) Fallback to query param on primary domain
+  if (host === PRIMARY_HOST) {
+    const qs = url.searchParams.get("brand");
+    if (qs) return qs.toLowerCase();
+  }
+
   return "default";
 }
 
