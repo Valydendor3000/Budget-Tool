@@ -21,21 +21,22 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const brand = brandFromRequest(url);
+    
+    // In _worker.js, inside fetch():
+if (url.pathname.startsWith("/icons/")) {
+  const brand = brandFromRequest(url);
+  // 1) Try brand-scoped icon
+  let resp = await env.ASSETS.fetch(new URL(`/brands/${brand}${url.pathname}`, url), request);
+  if (resp.status === 200) return resp;
+  // 2) Fallback to global /public/icons/*
+  resp = await env.ASSETS.fetch(new URL(url.pathname, url), request);
+  if (resp.status === 200) return resp;
+  // 3) Fallback to default brand
+  return env.ASSETS.fetch(new URL(`/brands/default${url.pathname}`, url), request);
+}
+
 
     // Serve brand-specific manifest at the standard path
-    if (url.pathname === "/manifest.webmanifest") {
-      const path = `/brands/${brand}/manifest.webmanifest`;
-      const resp = await env.ASSETS.fetch(new URL(path, url), request);
-      // If brand file missing, fall back to default
-      if (resp.status === 200) {
-        return new Response(await resp.arrayBuffer(), {
-          status: 200,
-          headers: {
-            "Content-Type": "application/manifest+json",
-            "Cache-Control": "no-store" // ensure devices see updates fast
-          }
-        });
-      }
       return env.ASSETS.fetch(new URL("/brands/default/manifest.webmanifest", url), request);
     }
 
