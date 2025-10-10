@@ -15,16 +15,17 @@
 	  <!-- In <head> of index.html -->
 	<link rel="apple-touch-icon" href="/icons/icon-192.png?brand=default" />
   </head>
-</script>
+
   <body>
 	  <div id="root"></div>
-	  
 <script>
-  if ('serviceWorker' in navigator) {
+	if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/sw.js').catch(console.warn);
     });
   }
+</script>
+  
 	
   </body>
 </html>
