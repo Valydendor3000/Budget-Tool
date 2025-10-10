@@ -119,6 +119,7 @@ export default function App() {
   }
 
   if (boot.status === 'loading') {
+    console.log('✅ React is rendering');
     return <div className="screen"><div className="card">Loading…</div></div>;
   }
 
